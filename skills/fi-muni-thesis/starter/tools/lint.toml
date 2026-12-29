@@ -1,0 +1,18 @@
+# Words and patterns of this thesis, added to the built-in checks of lint.py.
+# `regex` is a Python regular expression matched on prose without markup.
+
+# Words after which, or before which, an italic-list term is meant generically
+# (used by --terms).
+generic_before = []
+generic_after = []
+
+# Voice: delete this entry if the thesis uses "our".
+[[pattern]]
+check = "voice"
+regex = '\b(our|Our|us)\b'
+message = "no 'our'/'us'"
+
+# [[pattern]]
+# check = "word"
+# regex = '\b[Tt]he new Importer\b'
+# message = "version naming: 'the original Importer' or 'Importer'"

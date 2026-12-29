@@ -1,0 +1,7 @@
+*.pdf
+!figures/**/*.pdf
+!thesis.pdf
+check/
+tools/theses-checker/
+tools/theses_checker_package
+__pycache__/

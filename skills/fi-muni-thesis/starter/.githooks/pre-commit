@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rebuild thesis.pdf when the commit touches anything it is built from.
+git diff --cached --name-only | grep -qE '\.(typ|bib)$|^figures/' || exit 0
+
+if ! out=$(make -s thesis.pdf 2>&1); then
+    printf '%s\n' "$out" >&2
+    echo "pre-commit: make thesis.pdf failed, commit aborted" >&2
+    exit 1
+fi
+git add thesis.pdf
