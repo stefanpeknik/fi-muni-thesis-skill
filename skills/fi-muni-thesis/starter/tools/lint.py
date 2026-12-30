@@ -40,10 +40,8 @@ PATTERNS = [
         r"\b(described|shown|listed|discussed|explained|see|given|defined) (below|above|later)\b|\b(below|above)[.,:;)]|\blater on\b|\bin the rest of the text\b|\bthe material below\b",
         "self-referencing pointer",
     ),
-    ("voice", r"(?<![A-Za-z@#_])I(?![A-Za-z.'’-])", "no 'I' in the main text"),
     ("voice", r"n['’]t\b", "contraction"),
     ("word", r"·", "middle dot as a separator reads as generated text"),
-    ("typo", r"—", "em dash: use a period, comma, colon or parentheses"),
 ]
 
 # Consequence tails and connectives are good English one at a time. A hit needs
@@ -341,7 +339,7 @@ def main(argv):
                         )
 
     for key, uses in sorted(cites.items()):
-        if len(uses) > 1:
+        if len(uses) > 1 and config.get("cite_once", True):
             where = ", ".join(f"{p.relative_to(ROOT)}:{n}" for p, n in uses)
             hits["cite-once"] += 1
             if not quiet:
@@ -360,7 +358,7 @@ def main(argv):
         + (", ".join(f"{k} {v}" for k, v in sorted(hits.items())) or "clean")
     )
     if not ledger:
-        print("note: notes/terms.md not found or empty; term checks skipped")
+        print("note: no terms in notes/terms.md yet; term checks skipped")
 
 
 if __name__ == "__main__":

@@ -6,11 +6,25 @@
 generic_before = []
 generic_after = []
 
+# Each source is cited once; false allows repeated citations.
+cite_once = true
+
 # Voice: delete this entry if the thesis uses "our".
 [[pattern]]
 check = "voice"
 regex = '\b(our|Our|us)\b'
 message = "no 'our'/'us'"
+
+# Voice: delete this entry if "I" marks the author's own share in the text.
+[[pattern]]
+check = "voice"
+regex = '(?<![A-Za-z@#_])I(?![A-Za-z.\x27’-])'
+message = "no 'I' in the main text"
+
+[[pattern]]
+check = "typo"
+regex = '—'
+message = "em dash: use a period, comma, colon or parentheses"
 
 # [[pattern]]
 # check = "word"

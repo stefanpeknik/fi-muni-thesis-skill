@@ -17,7 +17,7 @@ This skill covers the faculty, the process and the Typst tooling. Prose, chapter
 | "What does FI require?" (length, parts, AI declaration, citations, archive) | [`references/fi-rules.md`](references/fi-rules.md) |
 | "What gets an A?", or deciding where the remaining time goes | [`references/what-reviewers-reward.md`](references/what-reviewers-reward.md) |
 | Typst build, abbreviations, cross-references, diagrams, lint | [`references/typst.md`](references/typst.md) |
-| Text finished | [Submit](#submit) |
+| Text finished, or "is it ready?" at any stage | [Submit](#submit) |
 
 ## Set up
 
@@ -32,9 +32,11 @@ This skill covers the faculty, the process and the Typst tooling. Prose, chapter
    - defined terms in italics or upright;
    - FIT BUT's stricter rules where FI is silent, or not;
    - whether the agent commits, and whether it may edit reviewed text without asking.
+
+   When the author cannot answer now, set a default, mark it `(default)` in `AGENTS.md`, and list the defaults in the reply.
 4. **Start the records**: `notes/terms.md` (one meaning per term), `notes/knowledge-base.md` (facts about the work, each with its source), and a list of the AI tools used and for what, which the AI declaration will need.
 
-Done when the build passes, no `<...>` placeholder is left in `AGENTS.md`, and every assignment item is assigned to a chapter.
+Done when the build passes, no `<...>` placeholder is left in `AGENTS.md`, and every assignment item is assigned to a chapter. The chapter paragraphs stay marked `(proposed)` until the author approves them under [Write](#write), and facts only the author has stay red TODOs in `thesis.typ`.
 
 ## Write
 
@@ -52,12 +54,15 @@ A chapter is done when a cold reader can restate every paragraph and the author 
 
 ## Submit
 
-1. Run the pre-submission pass in `thesis-writing` (`references/review.md`).
-2. Check every hard requirement in [`references/fi-rules.md`](references/fi-rules.md), and open the faculty page to see whether the directive has been replaced.
-3. Go through the assignment items one by one and name the section that fulfils each and the sentence of the conclusion that says so.
-4. `make check` runs the BUT FIT Theses Checker locally.
-5. **Archive**: source code, README with build and run steps, pinned dependencies, sample data, licence. Unpack it in an empty directory and follow the README. Counts and versions in the text match the archived commit.
-6. **AI declaration**: the author writes or confirms it from the record kept since setup. It includes the help given through this skill.
+When the author asks only for a verdict, work in a copy of the repo, since `make` and `make check` write files, and open the report with the verdict.
+
+1. Run the pre-submission pass in `thesis-writing` (`references/review.md`), its claim-evidence map included. No `#todo` or `#hint` is left in the sources.
+2. **Text against code**: check what the text says the software does against the archived code, by running it where possible. Examiners open the code.
+3. Check every hard requirement in [`references/fi-rules.md`](references/fi-rules.md), and open the faculty page to see whether the directive has been replaced and what the submission date is.
+4. Go through the assignment items one by one and name the section that fulfils each and the sentence of the conclusion that says so.
+5. `make check` runs the BUT FIT Theses Checker locally. The first run downloads it and its dependencies.
+6. **Archive**: source code, README with build and run steps, pinned dependencies, sample data, licence. Unpack it in an empty directory and follow the README. Counts and versions in the text match the archived commit.
+7. **AI declaration**: the author writes or confirms it from the record kept since setup. It includes the help given through this skill.
 
 Report each item as passed, failed or not checked. The author uploads to IS MU and runs any web service that receives the PDF.
 

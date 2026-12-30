@@ -5,7 +5,7 @@ Tested with Typst 0.15, the community template [`muni-thesis-typst`](https://git
 ## Start
 
 ```sh
-npx typst-dl https://github.com/JosefKuchar/muni-thesis-typst   # installs @git/fi-muni-thesis:1.0.0
+npx typst-dl https://github.com/JosefKuchar/muni-thesis-typst   # installs @git/fi-muni-thesis:1.0.0; once per machine
 cp -rn <this skill>/starter/. <thesis repo>/
 cd <thesis repo> && git init && git config core.hooksPath .githooks
 make
@@ -47,8 +47,10 @@ One file each under `figures/diagrams/`, `fletcher` for structure and data flow,
 
 ## Lint
 
-`make lint` flags chained, stacked and choppy sentences, filler words, self-referencing pointers and sources cited more than once. `make lint-terms` adds the term ledger. Hits are candidates, not errors. "Chain" and "choppy" are opposite faults: restructure the sentence, because cutting it in two trades one for the other. Project words go into `tools/lint.toml`.
+The patterns are English only. For a thesis in Czech or Slovak, empty `tools/lint.toml` and add patterns of that language; the sentence-length checks then work only roughly.
+
+`make lint` flags chained, stacked and choppy sentences, filler words, self-referencing pointers and sources cited more than once. `make lint-terms` adds the term ledger. Hits are candidates, not errors. "Chain" and "choppy" are opposite faults: restructure the sentence, because cutting it in two trades one for the other. The author's choices ("I", "our", em dashes, one citation per source) and project words sit in `tools/lint.toml`; delete the ones this author decided otherwise.
 
 ## Theses Checker
 
-`make check` clones the BUT FIT Theses Checker at a pinned commit and runs it on `thesis.pdf`. "Missing text between sections" on the title page is a false positive, and the margin check is off because it assumes BUT margins. The web version uploads the PDF, so running it is the author's decision.
+`make check` downloads and runs outside code: it clones the BUT FIT Theses Checker at a pinned commit and runs it on `thesis.pdf`. "Missing text between sections" on the title page is a false positive, and the margin check is off because it assumes BUT margins. The web version uploads the PDF, so running it is the author's decision.

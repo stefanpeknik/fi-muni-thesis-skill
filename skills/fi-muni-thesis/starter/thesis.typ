@@ -2,17 +2,17 @@
 #import "macros.typ": abbreviation-list, hint, todo
 #import "@preview/glossarium:0.5.10": make-glossary, register-glossary, reset-counts
 
-#set document(title: "Thesis Title", author: "Jane Doe")
+#set document(title: "TODO: thesis title", author: "TODO: your name")
 #show: fithesis.with(
-  title: [Thesis Title],
-  author: [Jane Doe],
-  advisor: [John Smith],
-  department: [Department],
+  title: [#todo[Thesis title, as in the assignment]],
+  author: [#todo[Your name]],
+  advisor: [#todo[Supervisor]],
+  department: [#todo[Department]],
   faculty_name: [Faculty of Informatics],
-  thesis_type: [Master's Thesis],
+  thesis_type: [Master's Thesis], // or [Bachelor's Thesis]
   place: "Brno",
   show_list_of_tables: false,
-  semester: "Autumn 2026",
+  semester: [#todo[Semester of submission]],
   // Wording from the template; compare it with the current fithesis.
   declaration_body: [
     Hereby I declare that this thesis is my original authorial work, which I have
@@ -31,7 +31,7 @@
   ],
   // 5 to 10, naming the subject and not the technologies used.
   keywords: (
-    "keyword",
+    [#todo[Keywords]],
   ),
 )
 
@@ -74,6 +74,7 @@
 // and URL.
 // The list prints only the entries that the text references.
 #let abbreviations = (
+  // Example entry: replace it.
   (key: "ssd", short: "SSD", long: "solid-state drive", artshort: "an", artlong: "a"),
 )
 #register-glossary(abbreviations)

@@ -32,7 +32,7 @@ Then open your thesis folder and ask, for example:
 
 ## Typst starter
 
-[`skills/fi-muni-thesis/starter`](skills/fi-muni-thesis/starter) is a thesis skeleton on top of [`muni-thesis-typst`](https://github.com/JosefKuchar/muni-thesis-typst). It adds abbreviations that expand once per chapter, requirement IDs that fail the build on a typo, a prose lint, a pre-commit PDF build, and the [BUT FIT Theses Checker](https://github.com/MichaelaMackova/Theses-Checker) run locally. It needs Typst 0.14 or newer, [`uv`](https://docs.astral.sh/uv/) and `make`. [`references/typst.md`](skills/fi-muni-thesis/references/typst.md) has the setup and the traps. For LaTeX, use the official `fithesis`; the skills work with it too.
+[`skills/fi-muni-thesis/starter`](skills/fi-muni-thesis/starter) is a thesis skeleton on top of [`muni-thesis-typst`](https://github.com/JosefKuchar/muni-thesis-typst). It adds abbreviations that expand once per chapter, requirement IDs that fail the build on a typo, a prose lint for English, a pre-commit PDF build, and the [BUT FIT Theses Checker](https://github.com/MichaelaMackova/Theses-Checker) run locally. It needs Typst 0.14 or newer, [`uv`](https://docs.astral.sh/uv/) and `make`. [`references/typst.md`](skills/fi-muni-thesis/references/typst.md) has the setup and the traps. For LaTeX, use the official `fithesis`; the skills work with it too.
 
 ## Before you rely on it
 
